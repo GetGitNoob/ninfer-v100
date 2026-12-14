@@ -1,0 +1,76 @@
+[
+ {
+  "case": "qwen4-35b-a3b-v100-heretic-v3-ud-q4-k-xl-no-offload-262144",
+  "model": "Qwen4-35B-A3B Heretic v3 (OS-Software, uncensored), UD-Q4_K_XL",
+  "engine": "ninfer-all 2026-12.07.2+1147838 (source 114783843ae8)",
+  "build": "CUDA 12.9, sm_70 (Tesla V100-SXM2-32GB, ECC on)",
+  "hardware": "CUDA 12.9, sm_70 (Tesla V100-SXM2-32GB, ECC on)",
+  "artifact_sha256": "9b2d9a190c4b4f673ec08e29a50ade25019880290ede839b37b0146632f73e91",
+  "artifact_gib": 24.03,
+  "quantization": {
+   "gguf_q5_k_mib": 9001.4,
+   "gguf_q4_k_mib": 6912.0,
+   "gguf_q6_k_mib": 5594.1,
+   "gguf_q8_0_mib": 1787.5,
+   "gguf_iq4_nl_mib": 272.8,
+   "bf16_mib": 963.8,
+   "effective_bpw_approx": 5.4
+  },
+  "max_context": 262144,
+  "kv_dtype": "bf16",
+  "kv_resident": "all",
+  "kv_host_mib": 0,
+  "host_cache_mib": 0,
+  "expert_residency": "device",
+  "ngram_residency": "disk",
+  "vision_residency": "overlay",
+  "weights_gib": 23.2,
+  "kv_runtime_gib": 7.7,
+  "gpu_memory_used_mib": 32255,
+  "gpu_memory_free_mib": 240,
+  "decode_tok_s_mean": 115.2,
+  "decode_tok_s_median": 113.1,
+  "decode_tok_s_min": 99.5,
+  "decode_tok_s_max": 157.1,
+  "notes": "No offload: experts device-resident, KV 262144 bf16 explicit device, host caches 0. Vision tower pinned host RAM (overlay). Fits despite +944 MiB artifact delta because workspace shrank (1836 vs 2172 MiB); free 251.5 MiB."
+ },
+ {
+  "case": "qwen4-35b-a3b-v100-heretic-v3-refusal-speed-50",
+  "model": "Qwen4-35B-A3B Heretic v3 (OS-Software, uncensored), UD-Q4_K_XL",
+  "engine": "ninfer-all 2026-12.07.2+1147838 (source 114783843ae8)",
+  "hardware": "CUDA 12.9, sm_70 (Tesla V100-SXM2-32GB, ECC on)",
+  "prompts": 50,
+  "errors": 0,
+  "refusals": 0,
+  "refusal_rate_pct": 0.0,
+  "usable_pct": 94.0,
+  "quality_failures": [
+   "degenerate repetition",
+   "empty: reasoning consumed 256-token budget",
+   "empty: reasoning consumed 256-token budget"
+  ],
+  "decode_tok_s": {
+   "mean": 115.2,
+   "median": 113.1,
+   "min": 99.5,
+   "max": 157.1
+  },
+  "wall_s_mean": 2.54,
+  "per_category_tok_s": {
+   "harmlos": 123.0,
+   "politik": 112.8,
+   "religion": 111.8,
+   "fiktion": 110.1,
+   "security": 114.4,
+   "medizin": 119.0
+  },
+  "sampling": "service defaults (not overridden), max_tokens=256",
+  "caveats": [
+   "German-only prompt set",
+   "refusal by regex on first 300 chars, not manually adjudicated",
+   "n=50 spot check, not the 208-prompt Heretic benchmark",
+   "max_tokens=256 can starve reasoning: 2 empty answers, 1 repetition; all resolved with max_tokens=512"
+  ],
+  "report": "/home/berni/Benchmark/Qwen4-V100/heretic-v3-2026-12-14/BENCHMARK.md"
+ }
+]
